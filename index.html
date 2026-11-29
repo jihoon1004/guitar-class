@@ -1022,9 +1022,24 @@ function ac() {
     voicing();
     touchStreak();
   }
-  if (ctx.state === 'suspended') ctx.resume();
+  if (ctx.state !== 'running') ctx.resume().catch(() => {});
   return ctx;
 }
+// 오래 쉬면 휴대폰이 오디오를 재워 둔다(suspended·interrupted, 또는 running인데 시간이 멈춘 상태).
+// 다음 터치 때 잠든 엔진을 버리고 새로 만들어야 첫 음부터 소리가 난다
+let wakeAt = null;
+function wakeAudio() {
+  if (!ctx || player) { if (ctx && ctx.state !== 'running') ctx.resume().catch(() => {}); return; }
+  const now = performance.now(), prev = wakeAt;
+  wakeAt = {wall: now, t: ctx.currentTime};
+  const stalled = prev && now - prev.wall > 2000 && (ctx.currentTime - prev.t) * 1000 < (now - prev.wall) * .5;
+  if (ctx.state === 'running' && !stalled) return;
+  if (mic) return ctx.resume().catch(() => {});
+  try { ctx.close(); } catch (e) {}
+  ctx = null; voices.length = 0; Object.keys(cache).forEach(k => delete cache[k]); wakeAt = null;
+}
+['pointerdown', 'keydown'].forEach(ev => addEventListener(ev, wakeAudio, true));
+addEventListener('pageshow', e => { if (e.persisted && ctx) wakeAt = {wall: performance.now() - 1e7, t: ctx.currentTime}; });
 function voicing() {
   if (!ctx) return;
   tone.frequency.value = {acoustic:9000, electric:4200, bass:1500}[state.inst];
@@ -1052,7 +1067,7 @@ function stringBuf(midi) {
 // lane: 멜로디와 반주가 같은 줄을 쓸 때 서로의 울림을 끊지 않도록 보이스 슬롯을 분리한다
 function pluck(s, f, when, vel = 1, mute, lane = 0) {
   const c = ac(), t = when || c.currentTime, v = voices[s+lane];
-  if (v) { v.g.gain.cancelScheduledValues(t); v.g.gain.setTargetAtTime(0, t, .006); v.src.stop(t+.08); }
+  if (v) { try { v.g.gain.cancelScheduledValues(t); v.g.gain.setTargetAtTime(0, t, .006); v.src.stop(t+.08); } catch (e) {} }
   const {buf, rate} = stringBuf(T()[s]+f), src = c.createBufferSource(), g = c.createGain();
   src.buffer = buf; src.playbackRate.value = rate;
   g.gain.setValueAtTime((bass() ? .6 : .34)*vel, t);
@@ -1103,7 +1118,8 @@ function stopAll() {
   timers.forEach(clearTimeout); timers = [];
   seqTimers.forEach(clearTimeout); seqTimers = [];
   // 앞서 예약해 둔 음까지 지워야 멈춘 뒤에 소리가 새지 않는다
-  if (ctx) voices.forEach(v => { if (!v) return; v.g.gain.cancelScheduledValues(ctx.currentTime); v.g.gain.setTargetAtTime(0, ctx.currentTime, .02); v.src.stop(ctx.currentTime + .15); });
+  if (ctx) voices.forEach(v => { if (!v) return; try { v.g.gain.cancelScheduledValues(ctx.currentTime); v.g.gain.setTargetAtTime(0, ctx.currentTime, .02); v.src.stop(ctx.currentTime + .15); } catch (e) {} });
+  voices.length = 0;
 }
 // heard: 방금 실제로 소리 난 위치. 스케줄러는 0.2초 앞서 예약하므로 일시 멈춤은 예약 위치가 아니라 이 값에서 이어 간다
 let heard = null, pausedAt = null;
