@@ -791,6 +791,17 @@ const SONGS = [
     tip:'C와 F 두 코드를 오가는 도입부입니다. F가 어려우면 F (약식)으로, C를 Csus2(x30010)로 바꾸면 원곡의 열린 울림에 가까워집니다.'},
   {id:'backtofriends', c:'pop', lv:3, t:'back to friends', by:'sombr', bpm:93, key:'원곡 D♭ · 카포 1', pr:['Fm','C','Am','C'], pat:'arp8', bp:'root4',
     tip:'카포 1프렛에 Fm – C – Am – C. Fm이 이 곡의 아련함을 만듭니다. 바레가 어려우면 Fm 자리에 F를 잡아도 흐름은 이어집니다.'},
+  // ── 2026-12 추가: 연습하기 좋은 곡 ──
+  {id:'dreamadult', c:'kpop', hot:1, lv:3, t:'꿈꾸던 어른이 되었나요?', by:'머무르 (MEOMURU)', bpm:76, key:'원곡 F# · 카포 4', pr:['D,F#7','Bm7','G,A','D','Em,A','F#m7,Bm7','Em,A','D'], pat:'ballad', bp:'root4',
+    tip:'후렴 진행입니다. 카포 4프렛에 D 계열 모양으로 잡습니다. 벌스는 D – F#m7 – Bm7 – G로 더 단순하니 거기서 먼저 손을 푸세요. F#7은 다음 코드 Bm7으로 끌어당기는 긴장을 만드는 자리라 바레가 힘들어도 이 코드만큼은 살려 보세요.'},
+  {id:'fallingslowly', c:'pop', lv:2, t:'Falling Slowly', by:'Glen Hansard · Markéta Irglová (영화 원스)', bpm:76, key:'원곡 C', pr:['C','F','C','F','C','G','Am,G','F'], pat:'ballad', bp:'root4',
+    tip:'벌스는 C와 F 두 코드만 오갑니다. 처음엔 작게 치다가 후렴(C – G – Am – G – F)에서 스트로크를 크게 키우는 강약이 이 곡의 전부입니다. 영화처럼 둘이 나눠 불러 보세요.'},
+  {id:'canthelp', c:'legend', lv:2, t:"Can't Help Falling in Love", by:'Elvis Presley', bpm:66, key:'원곡 D · 카포 2', pr:['C','Em','Am','Am','F','C','G','G'], pat:'arp6', bp:'root4',
+    tip:'벌스 진행입니다. 한 박을 셋으로 나누는 느린 흐름이라 6/8 아르페지오가 잘 맞습니다. 코드는 쉬워도 음 하나하나를 고르게 내는 연습이 됩니다.'},
+  {id:'jetplane', c:'legend', lv:2, t:'Leaving on a Jet Plane', by:'John Denver', bpm:96, key:'G키 편곡', pr:['G','C','G','C','G','C','D','D'], pat:'folk', bp:'r5',
+    tip:'G – C를 오가다 D로 넘어가는 포크의 기본형입니다. G를 중지·약지·소지로 잡으면 C로 갈 때 손 모양이 그대로 한 줄씩 내려옵니다.'},
+  {id:'seentherain', c:'legend', lv:2, t:'Have You Ever Seen the Rain', by:'Creedence Clearwater Revival', bpm:116, key:'원곡 C', pr:['C','C','G','C','F,G','C,Am','F,G','C'], pat:'du8', bp:'root8',
+    tip:'앞 네 마디는 벌스, 뒤 네 마디는 후렴입니다. 후렴에서 두 박마다 코드가 바뀌니 F – G 체인지를 먼저 따로 연습하세요.'},
 ];
 // 원곡 영상. YouTube oEmbed 로 제목을 대조해 원곡이 맞는 것만 넣었다(2026-11-19). 없는 곡은 검색 링크로 연결한다.
 const YT = {
@@ -802,6 +813,7 @@ const YT = {
   risingsun:'N4bFqW_eu2I', timeofyourlife:'CnQ8N1KacJc', dustwind:'tH2w6Oxx0kQ', sweethome:'ye5BuYf8q4o', browneyed:'UfmkgQRmmeE', flyme:'ZEcqHA7dbwM',
   wonderful:'vUSzL2leaFM', knockin:'rm9coqlk8fY', blowin:'MMFj8uDubsE', lastchristmas:'E8gmARGvPlI', basketcase:'NUTGr5t3MoY', freefallin:'1lWJXDG2i0A',
   countonme:'6k8cpUkKK4c', badmoon:'5BmEGm-mraE', bamletter:'BzYnNdJhZQw',
+  fallingslowly:'k8mtXwtapX4', canthelp:'vGJTaP6anOU', seentherain:'Gu2pVPWGYMQ',
 };
 SONGS.forEach(s => s.yt = YT[s.id]);
 const ytUrl = s => s.yt ? 'https://www.youtube.com/watch?v=' + s.yt
